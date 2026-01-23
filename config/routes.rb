@@ -1,15 +1,61 @@
 Rails.application.routes.draw do
+  get "dashboard/index"
   devise_for :users
-  # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
 
-  # Reveal health status on /up that returns 200 if the app boots with no exceptions, otherwise 500.
-  # Can be used by load balancers and uptime monitors to verify that the app is live.
-  get "up" => "rails/health#show", as: :rails_health_check
+  # Root path based on role
+  authenticated :user do
+    root to: "dashboard#index", as: :authenticated_root
+  end
 
-  # Render dynamic PWA files from app/views/pwa/* (remember to link manifest in application.html.erb)
-  # get "manifest" => "rails/pwa#manifest", as: :pwa_manifest
-  # get "service-worker" => "rails/pwa#service_worker", as: :pwa_service_worker
+  root "pages#home"
 
-  # Defines the root path route ("/")
-  # root "posts#index"
+  # Dashboard
+  get "dashboard", to: "dashboard#index"
+
+  # User management (Admin only)
+  resources :users do
+    member do
+      patch :assign_roles
+      patch :soft_delete
+      patch :restore
+    end
+  end
+
+  # Patient profiles
+  resources :patient_profiles
+
+  # Appointments
+  resources :appointments do
+    member do
+      patch :check_in
+      patch :complete
+      patch :no_show
+    end
+  end
+
+  # Prescriptions
+  # resources :prescriptions
+
+  # Lab orders and reports
+  resources :lab_orders do
+    resources :lab_reports, only: [ :new, :create, :show, :edit, :update ]
+  end
+
+  # Medical notes
+  # resources :medical_notes
+
+  # Audit logs (Admin only)
+  # resources :audit_logs, only: [ :index, :show ]
+
+  # Search
+  get "search", to: "search#index"
+
+  # API endpoints (optional for future)
+  namespace :api do
+    namespace :v1 do
+      resources :appointments, only: [ :index, :show, :create, :update ]
+      resources :prescriptions, only: [ :index, :show ]
+      resources :lab_orders, only: [ :index, :show ]
+    end
+  end
 end

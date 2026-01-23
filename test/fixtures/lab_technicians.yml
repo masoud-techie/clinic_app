@@ -1,0 +1,13 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  user: one
+  license_number: MyString
+  phone: MyString
+  active: false
+
+two:
+  user: two
+  license_number: MyString
+  phone: MyString
+  active: false

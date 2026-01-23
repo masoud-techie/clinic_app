@@ -1,0 +1,17 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  lab_order: one
+  lab_technician: one
+  results: MyText
+  reference_ranges: MyText
+  status: MyString
+  completed_at: 2026-01-23 13:19:22
+
+two:
+  lab_order: two
+  lab_technician: two
+  results: MyText
+  reference_ranges: MyText
+  status: MyString
+  completed_at: 2026-01-23 13:19:22
